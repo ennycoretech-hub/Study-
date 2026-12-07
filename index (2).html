@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Physics & Chemistry WhatsApp Study Group</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --night:#080c1c;
+  --night-2:#0f1530;
+  --surface:#121936;
+  --surface-2:#182047;
+  --line:rgba(190,205,255,.16);
+  --line-soft:rgba(190,205,255,.09);
+  --text:#f3f5ff;
+  --muted:#b4bcdc;
+  --faint:#8a93b8;
+  --moon:#f6d98b;
+  --moon-hi:#ffe9ad;
+  --ink:#1a1405;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Figtree','Segoe UI',system-ui,sans-serif;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  background:var(--night);
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  font-family:var(--body);
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:max(24px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));
+  text-align:center;
+  position:relative;
+  overflow-x:hidden;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -5%, rgba(246,217,139,.16), transparent 70%),
+    radial-gradient(ellipse 90% 60% at 50% 110%, rgba(70,90,200,.22), transparent 70%),
+    linear-gradient(180deg,#0c1230 0%,#080c1c 55%,#05081a 100%);
+}
+
+/* Starfield: pure CSS, sits behind everything */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:
+    radial-gradient(1.2px 1.2px at 8% 12%, rgba(255,255,255,.85), transparent 100%),
+    radial-gradient(1px 1px at 22% 34%, rgba(255,255,255,.55), transparent 100%),
+    radial-gradient(1.5px 1.5px at 37% 8%, rgba(255,255,255,.9), transparent 100%),
+    radial-gradient(1px 1px at 51% 22%, rgba(255,255,255,.5), transparent 100%),
+    radial-gradient(1.3px 1.3px at 66% 14%, rgba(255,255,255,.8), transparent 100%),
+    radial-gradient(1px 1px at 79% 38%, rgba(255,255,255,.55), transparent 100%),
+    radial-gradient(1.4px 1.4px at 91% 10%, rgba(255,255,255,.85), transparent 100%),
+    radial-gradient(1px 1px at 14% 62%, rgba(255,255,255,.45), transparent 100%),
+    radial-gradient(1.2px 1.2px at 30% 80%, rgba(255,255,255,.7), transparent 100%),
+    radial-gradient(1px 1px at 58% 70%, rgba(255,255,255,.45), transparent 100%),
+    radial-gradient(1.3px 1.3px at 74% 86%, rgba(255,255,255,.75), transparent 100%),
+    radial-gradient(1px 1px at 95% 66%, rgba(255,255,255,.5), transparent 100%),
+    radial-gradient(1px 1px at 4% 90%, rgba(255,255,255,.55), transparent 100%),
+    radial-gradient(1.2px 1.2px at 46% 94%, rgba(255,255,255,.6), transparent 100%);
+  animation:twinkle 7s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:.55}
+  to{opacity:1}
+}
+
+.card{
+  position:relative;
+  max-width:540px;
+  width:100%;
+  background:linear-gradient(180deg,var(--surface-2) 0%,var(--surface) 100%);
+  border:1px solid var(--line);
+  border-radius:28px;
+  padding:44px 32px 30px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.03) inset,
+    0 1px 0 rgba(255,255,255,.07) inset,
+    0 40px 80px -20px rgba(0,0,0,.65),
+    0 0 120px -30px rgba(246,217,139,.18);
+}
+
+/* Thin moonlit edge along the top of the card */
+.card::before{
+  content:"";
+  position:absolute;
+  top:-1px;
+  left:14%;
+  right:14%;
+  height:2px;
+  border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--moon),transparent);
+  opacity:.8;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  background:rgba(246,217,139,.1);
+  color:var(--moon);
+  border:1px solid rgba(246,217,139,.35);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.9px;
+  padding:8px 16px;
+  border-radius:100px;
+  margin-bottom:24px;
+}
+
+.badge::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--moon);
+  box-shadow:0 0 0 0 rgba(246,217,139,.6);
+  animation:pulse 2.4s ease-out infinite;
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(246,217,139,.55)}
+  70%,100%{box-shadow:0 0 0 9px rgba(246,217,139,0)}
+}
+
+h1{
+  font-family:var(--display);
+  font-size:clamp(28px,7.4vw,38px);
+  font-weight:700;
+  line-height:1.12;
+  letter-spacing:-.8px;
+  color:var(--text);
+  margin-bottom:16px;
+}
+
+h1 span{
+  display:inline-block;
+  margin-top:4px;
+  font-weight:800;
+  color:var(--moon);
+}
+
+p{
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.65;
+  margin:0 auto 10px;
+  max-width:44ch;
+}
+
+.info{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin:26px 0;
+}
+
+.pill{
+  background:var(--moon);
+  color:var(--ink);
+  padding:10px 16px;
+  border-radius:100px;
+  font-size:14px;
+  font-weight:700;
+  border:1px solid var(--moon);
+  box-shadow:0 8px 24px -8px rgba(246,217,139,.55);
+}
+
+.pill.outline{
+  background:rgba(255,255,255,.03);
+  color:var(--text);
+  border:1px solid var(--line);
+  box-shadow:none;
+  font-weight:600;
+}
+
+.details{
+  background:rgba(5,8,26,.45);
+  border:1px solid var(--line-soft);
+  padding:22px 22px 20px;
+  border-radius:20px;
+  margin:24px 0;
+  text-align:left;
+}
+
+.details h3{
+  font-family:var(--display);
+  color:var(--text);
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:-.2px;
+  margin-bottom:14px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line-soft);
+}
+
+.details ul{
+  list-style:none;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.5;
+  display:grid;
+  gap:11px;
+}
+
+.details li{
+  position:relative;
+  padding-left:26px;
+}
+
+.details li::before{
+  content:"";
+  position:absolute;
+  left:2px;
+  top:.38em;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--moon);
+  box-shadow:inset -3.5px -1px 0 0 var(--surface);
+  opacity:.9;
+}
+
+button{
+  width:100%;
+  padding:17px 20px;
+  border:1px solid transparent;
+  border-radius:16px;
+  background:var(--moon);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16.5px;
+  font-weight:800;
+  letter-spacing:.1px;
+  cursor:pointer;
+  margin-top:10px;
+  box-shadow:0 14px 30px -12px rgba(246,217,139,.6);
+  transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  background:var(--moon-hi);
+  box-shadow:0 18px 36px -12px rgba(246,217,139,.7);
+}
+
+button:active{transform:scale(.98);}
+
+button:focus-visible{
+  outline:3px solid var(--moon-hi);
+  outline-offset:3px;
+}
+
+button:disabled{
+  background:rgba(255,255,255,.04);
+  color:var(--muted);
+  border:1px dashed rgba(246,217,139,.4);
+  box-shadow:none;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.small{
+  font-size:13px;
+  color:var(--faint);
+  margin-top:20px;
+  line-height:1.65;
+  max-width:46ch;
+}
+
+.count{
+  font-size:14px;
+  color:var(--moon);
+  font-weight:700;
+  margin-top:16px;
+}
+
+.footer{
+  margin-top:28px;
+  padding-top:18px;
+  border-top:1px solid var(--line-soft);
+  font-size:11px;
+  letter-spacing:1.4px;
+  color:var(--faint);
+}
+
+@media (max-width:420px){
+  .card{padding:36px 20px 26px;border-radius:24px;}
+  .details{padding:18px 16px;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before{animation:none !important;transition:none !important;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="badge" id="statusBadge">
+    NOW OPEN · STUDY STARTS DECEMBER 1
+  </div>
+
+  <h1>
+    WhatsApp Study Group<br>
+    <span>Physics & Chemistry</span> 🌙📚
+  </h1>
+
+  <p>
+    A focused online learning community for students
+    preparing for examinations and anyone interested
+    in improving their knowledge of Physics and Chemistry.
+  </p>
+
+  <div class="info">
+    <div class="pill">🕐 1:00 AM – 5:00 AM</div>
+    <div class="pill outline">💻 100% Online</div>
+    <div class="pill outline">💬 WhatsApp Group</div>
+  </div>
+
+  <div class="details">
+    <h3>📚 What is this community about?</h3>
+    <ul>
+      <li>Physics discussions and problem-solving.</li>
+      <li>Chemistry discussions and explanations.</li>
+      <li>Academic questions and collaborative learning.</li>
+      <li>Preparation for examinations.</li>
+      <li>A respectful and focused study environment.</li>
+    </ul>
+  </div>
+
+  <p style="font-size:14px">
+    Interested in joining? Tap the button below to join
+    the WhatsApp group. Study sessions start December 1, 2026.
+  </p>
+
+  <button id="joinBtn">
+    Join WhatsApp Group →
+  </button>
+
+  <div class="count" id="countText">
+    Registration is officially open!
+  </div>
+
+  <p class="small">
+    Clicking the button opens WhatsApp.
+    Tap Join Group to become a member of the
+    study community.
+  </p>
+
+  <div class="footer">
+    PHYSICS & CHEMISTRY STUDY COMMUNITY
+  </div>
+
+</div>
+
+<script>
+
+const whatsappLink =
+  "https://chat.whatsapp.com/FNzQzdyP2YaAFcQ4lnIihD";
+
+document.getElementById("joinBtn").addEventListener("click", () => {
+  window.location.href = whatsappLink;
+});
+
+</script>
+
+</body>
+</html>
